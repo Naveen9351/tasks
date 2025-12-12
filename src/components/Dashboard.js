@@ -3,7 +3,7 @@ import { FiPlus, FiLogOut, FiSearch, FiTrash2 } from 'react-icons/fi';
 import { io } from 'socket.io-client';
 import styles from './Dashboard.module.css';
 
-const API_URL = 'http://localhost:5000/api';
+const API_URL = 'https://task-be-5o1i.onrender.com/api';
 let socket;
 
 const STATUS_OPTIONS = [
@@ -60,7 +60,7 @@ export default function Dashboard({ user: initialUser, setUser }) {
   const canEdit = (t) => isManager || (t.assignee && String(t.assignee._id || t.assignee) === String(user?.id));
 
   useEffect(() => {
-    socket = io('http://localhost:5000', {
+    socket = io('https://task-be-5o1i.onrender.com', {
       transports: ['websocket'],
       auth: { token: localStorage.getItem('token') }
     });

@@ -3,7 +3,7 @@ import Login from './components/Login';
 import Dashboard from './components/Dashboard';
 import io from 'socket.io-client';
 
-const socket = io('http://localhost:5000');
+const socket = io('https://task-be-5o1i.onrender.com');
 
 function App() {
   const [user, setUser] = useState(null);

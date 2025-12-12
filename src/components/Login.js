@@ -33,7 +33,7 @@ export default function Login({ setUser }) {
       : { name, email, password, team: team.trim() };
 
     try {
-      const response = await fetch(`http://localhost:5000${endpoint}`, {
+      const response = await fetch(`https://task-be-5o1i.onrender.com${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
@@ -49,7 +49,7 @@ export default function Login({ setUser }) {
         setError(data.message || 'Authentication failed');
       }
     } catch (err) {
-      setError('Network error. Is the backend running on http://localhost:5000?');
+      setError('Network error. Is the backend running on https://task-be-5o1i.onrender.com?');
       console.error(err);
     } finally {
       setLoading(false);
